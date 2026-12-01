@@ -13,13 +13,23 @@ public class Main {
     static void main() throws IOException {
         String filename = "input";
         List<Integer> input = readInputFile(filename);
-        List<Map.Entry<Integer, Integer>> frequencyMap = getFrequencyMap(input);
+        List<Map.Entry<Integer, Integer>> frequencyMapSorted = getFrequencyMap(input);
+        System.out.println("Top 3");
         System.out.println(
-                frequencyMap.get(0).getKey()
-                * frequencyMap.get(1).getKey()
-                * frequencyMap.get(2).getKey()
+                frequencyMapSorted.get(0).getKey()
+                * frequencyMapSorted.get(1).getKey()
+                * frequencyMapSorted.get(2).getKey()
         );
-        frequencyMap.subList(0, 10).forEach(entry -> System.out.println(entry.getKey() + ": " + entry.getValue()));
+        frequencyMapSorted.subList(0, 10).forEach(entry -> System.out.println(entry.getKey() + ": " + entry.getValue()));
+
+        List<Map.Entry<Integer, Integer>> lastThree = frequencyMapSorted.subList(frequencyMapSorted.size() - 3, frequencyMapSorted.size());
+        System.out.println("Last 3");
+        System.out.println(
+                lastThree.get(0).getKey()
+                * lastThree.get(1).getKey()
+                * lastThree.get(2).getKey()
+        );
+        lastThree.forEach(entry -> System.out.println(entry.getKey() + ": " + entry.getValue()));
     }
 
     static List<Integer> readInputFile(String filename) throws IOException {
