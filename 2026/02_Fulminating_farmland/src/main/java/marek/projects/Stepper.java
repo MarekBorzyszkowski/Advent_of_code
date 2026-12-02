@@ -9,6 +9,7 @@ public class Stepper {
     }
 
     public int countSteps(char start, char end) {
-        return pattern.indexOf(end) - pattern.indexOf(start);
+        int distance = pattern.indexOf(end) - pattern.indexOf(start);
+        return distance <= 0 ? distance + pattern.length() : distance;
     }
 }
