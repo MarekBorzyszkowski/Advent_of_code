@@ -57,6 +57,7 @@ public class Main {
     }
 
     static Integer longestPathLength(String pattern, Map<Character, Integer> occurrenceMap) {
+        //noinspection WrapperTypeMayBePrimitive
         Character currentElement = pattern.charAt(0);
         Stepper stepper = new Stepper(pattern);
         //noinspection WrapperTypeMayBePrimitive
@@ -72,8 +73,8 @@ public class Main {
                 }
             }
             sum += stepper.countSteps(currentElement, maxElement);
+            occurrenceMap.put(maxElement, occurrenceMap.get(maxElement) - 1);
             currentElement = maxElement;
-            occurrenceMap.put(currentElement, occurrenceMap.get(currentElement) - 1);
             sum += occurrenceMap.get(currentElement) * pattern.length();
             occurrenceMap.remove(currentElement);
         }
