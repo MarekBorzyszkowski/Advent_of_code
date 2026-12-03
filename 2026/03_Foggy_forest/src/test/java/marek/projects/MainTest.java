@@ -29,7 +29,7 @@ class MainTest {
     @ParameterizedTest
     @FieldSource("mapWithNumberOfSquares")
     void calculateSquaresInMap_givenMap_calculatesCorrectAmount(List<String> map, Long numberOfSquares) {
-        assertEquals(numberOfSquares, Main.calculateSquaresInMap(map));
+        assertEquals(numberOfSquares, Main.calculateSquaresInMap(map, Main::calculateSquaresInMapForGivenLength));
     }
 
     private static final List<Arguments> mapWithNumberOfSquares = List.of(
@@ -62,6 +62,45 @@ class MainTest {
                             "..#.."
                     ),
                     7l
+            )
+    );
+
+    @ParameterizedTest
+    @FieldSource("mapWithNumberOfSquaresWithRotation")
+    void calculateSquaresInMap_givenMap_calculatesCorrectAmountWithRotations(List<String> map, Long numberOfSquares) {
+        assertEquals(numberOfSquares, Main.calculateSquaresInMap(map, Main::calculateSquaresInMapForGivenLengthWithRotation));
+    }
+
+    private static final List<Arguments> mapWithNumberOfSquaresWithRotation = List.of(
+            arguments(
+                    List.of(
+                            ".....",
+                            "#####",
+                            ".#.#.",
+                            "#.#.#",
+                            "..#.."
+                    ),
+                    5l
+            ),
+            arguments(
+                    List.of(
+                            ".....",
+                            "#####",
+                            ".###.",
+                            "#.#.#",
+                            "..#.."
+                    ),
+                    7l
+            ),
+            arguments(
+                    List.of(
+                            ".###.",
+                            "#####",
+                            ".###.",
+                            "#.#.#",
+                            "..#.."
+                    ),
+                    13l
             )
     );
 }
