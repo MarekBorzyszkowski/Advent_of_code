@@ -1,17 +1,66 @@
 package marek.projects;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println("Hello and welcome!");
+import java.io.IOException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.IntStream;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+public class Main {
+    static void main() throws IOException {
+        List<String> forestMap = readInputFile("input");
+        Long result = calculateSquaresInMap(forestMap);
+        System.out.println(result);
+    }
+
+    static ArrayList<String> readInputFile(String filename) throws IOException {
+        ClassLoader classLoader = Main.class.getClassLoader();
+        URL resource = classLoader.getResource(filename);
+        assert resource != null;
+        Path path = Path.of(resource.getFile());
+        return new ArrayList<>(Files.readAllLines(path));
+    }
+
+    static Long calculateSquaresInMap(List<String> forestMap) {
+        return IntStream.range(
+                        1,
+                        Math.min(forestMap.size(), forestMap.getFirst().length())
+                )
+                .mapToLong(length -> calculateSquaresInMapForGivenLength(forestMap, length))
+                .sum();
+    }
+
+    static Long calculateSquaresInMapForGivenLength(List<String> forestMap, Integer length) {
+        List<List<Integer>> allCombinations = getAllCombinations(forestMap, length);
+        return allCombinations.stream()
+                .filter(combination -> isSquare(combination, length, forestMap))
+                .count();
+    }
+
+    private static List<List<Integer>> getAllCombinations(List<String> forestMap, Integer length) {
+        Integer shorterSide = Math.min(forestMap.size(), forestMap.getFirst().length());
+        Integer longerSide = Math.max(forestMap.size(), forestMap.getFirst().length());
+        boolean rowsLonger = forestMap.size() < forestMap.getFirst().length();
+        return IntStream.range(0, shorterSide - length)
+                .mapToObj(index ->
+                        IntStream.range(0, longerSide - length)
+                                .mapToObj(
+                                        secondIndex ->
+                                                rowsLonger
+                                                        ? List.of(index, secondIndex)
+                                                        : List.of(secondIndex, index)
+                                ).toList()
+                )
+                .flatMap(List::stream)
+                .toList();
+    }
+
+    private static boolean isSquare(List<Integer> combination, Integer length, List<String> forestMap) {
+        return forestMap.get(combination.get(0)).charAt(combination.get(1)) == forestMap.get(combination.get(0) + length).charAt(combination.get(1))
+                && forestMap.get(combination.get(0)).charAt(combination.get(1)) == forestMap.get(combination.get(0)).charAt(combination.get(1) + length)
+                && forestMap.get(combination.get(0)).charAt(combination.get(1)) == forestMap.get(combination.get(0) + length).charAt(combination.get(1) + length)
+                && forestMap.get(combination.get(0)).charAt(combination.get(1)) == '#';
     }
 }
