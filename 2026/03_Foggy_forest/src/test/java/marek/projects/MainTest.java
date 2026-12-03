@@ -41,7 +41,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    2l
+                    2L
             ),
             arguments(
                     List.of(
@@ -51,7 +51,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    4l
+                    4L
             ),
             arguments(
                     List.of(
@@ -61,7 +61,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    7l
+                    7L
             )
     );
 
@@ -80,7 +80,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    5l
+                    5L
             ),
             arguments(
                     List.of(
@@ -90,7 +90,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    7l
+                    7L
             ),
             arguments(
                     List.of(
@@ -100,7 +100,7 @@ class MainTest {
                             "#.#.#",
                             "..#.."
                     ),
-                    13l
+                    13L
             )
     );
 }
