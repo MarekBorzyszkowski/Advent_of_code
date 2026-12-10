@@ -2,6 +2,9 @@ package marek.projects;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.function.Function;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MainTest {
@@ -54,4 +57,18 @@ class MainTest {
         assertEquals(12, Main.backspace(121));
         assertEquals(123, Main.backspace(1232));
     }
+
+    @Test
+    void createPossibleResultsTask2() {
+        assertEquals(35332647, Main.createPossibleResultsTask2(buttons).stream().reduce(0, Integer::sum));
+    }
+
+    private final List<Function<Integer, Integer>> buttons = List.of(
+            x -> Main.appendA(x, 9),
+            x -> Main.multiplyA(x, 9),
+            x -> Main.divideA(x, 2),
+            x -> Main.switchAToB(x, 1, 9),
+            x -> Main.octal(x),
+            x -> Main.backspace(x)
+    );
 }

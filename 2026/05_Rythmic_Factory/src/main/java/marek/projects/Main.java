@@ -35,20 +35,25 @@ public class Main {
         }
         System.out.println(possibleResults.stream().reduce(0, Integer::sum));
 
+        Set<Integer> possibleResultsTask2 = createPossibleResultsTask2(buttons);
+        System.out.println(possibleResultsTask2.stream().reduce(0, Integer::sum));
+    }
+
+    static Set<Integer> createPossibleResultsTask2(List<Function<Integer, Integer>> availableButtons) {
         Set<Integer> possibleResultsTask2 = new HashSet<>();
         Queue<Integer> toCheckQueue = new LinkedList<>();
         toCheckQueue.add(0);
         while (!toCheckQueue.isEmpty()) {
             int currentValue = toCheckQueue.poll();
-            for (Function<Integer, Integer> button : buttons) {
+            for (Function<Integer, Integer> button : availableButtons) {
                 int nextValue = button.apply(currentValue);
-                if (nextValue < 1000 && !possibleResultsTask2.contains(nextValue)) {
+                if (nextValue < 10000 && !possibleResultsTask2.contains(nextValue)) {
                     possibleResultsTask2.add(nextValue);
                     toCheckQueue.add(nextValue);
                 }
             }
         }
-        System.out.println(possibleResultsTask2.stream().reduce(0, Integer::sum));
+        return possibleResultsTask2;
     }
 
     static int appendA(int currentValue, int A) {
