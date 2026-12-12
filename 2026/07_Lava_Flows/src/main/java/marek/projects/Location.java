@@ -29,4 +29,11 @@ public class Location {
                 break;
         }
     }
+
+    public void setCoordinatesFromLocation(Pair<Integer, Integer> fromCoordinates) {
+        this.coordinates = new Pair<>(
+                fromCoordinates.left() + fromVector.left(),
+                fromCoordinates.right() + fromVector.right()
+        );
+    }
 }
