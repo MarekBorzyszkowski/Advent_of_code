@@ -1,6 +1,6 @@
 package marek.projects;
 
-public record AirfieldLight(int id, AirfieldLight up, AirfieldLight down, AirfieldLight left, AirfieldLight right) {
+public record AirfieldLight(int id) {
 
-    public final static AirfieldLight EMPTY = new AirfieldLight(-1, null, null, null, null);
+    public final static AirfieldLight EMPTY = new AirfieldLight(-1);
 }

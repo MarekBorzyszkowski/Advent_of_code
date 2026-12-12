@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,4 +29,15 @@ class MainTest {
             8, Set.of(5, 7, 9),
             9, Set.of(6, 8)
     );
+
+    @Test
+    void createAirfieldLightMap() throws IOException {
+        List<String> instructionManual = Main.readInputFile("input");
+        Map<Integer, Set<Integer>> connectionsMap = Main.parseConnections(instructionManual);
+        AirfieldLight[][] airfieldLightMap = Main.createAirfieldLightMap(connectionsMap);
+        assertNotNull(airfieldLightMap);
+        assertEquals(3, airfieldLightMap.length);
+        assertEquals(3, airfieldLightMap[0].length);
+        assertEquals(5, airfieldLightMap[1][1].id());
+    }
 }
